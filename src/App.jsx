@@ -264,7 +264,7 @@ function About() {
           </span>
         </h2>
         <p>
-          Nach Stationen in Marbella, London und München hat Sophia Kaur ihren
+          Nach Stationen in Marbella, London und München hat Sofia Kaur ihren
           Lieblingsort dort eröffnet, wo sie zuhause ist.
         </p>
         <p>
@@ -470,7 +470,7 @@ function Visit() {
       <Botanical className="botanical-visit" />
       <div className="visit-intro">
         <div className="visit-heading">
-          <p className="serif">Der Kaffee ist gleich fertig.</p>
+          <p className="serif">Der Kaffee wartet schon.</p>
           <h2 id="visit-title" className="script-heading">
             <span className="script-ink">Bis gleich.</span>
           </h2>

@@ -6,7 +6,11 @@ import Marigold, { MarigoldMark } from "./Marigold.jsx";
 
 const tabs = [
   { id: "breakfast", label: "Frühstück", categories: ["breakfast"] },
-  { id: "savory", label: "Stullen & Eier", categories: ["sourdough", "eggs"] },
+  {
+    id: "savory",
+    label: "All Day Breakfast",
+    categories: ["sourdough", "eggs"],
+  },
   { id: "sweet", label: "Süßes", categories: ["sweet"] },
   {
     id: "coffee",
@@ -180,7 +184,7 @@ export default function Menu() {
               <p className="menu-indian-legend">
                 <MarigoldMark />
                 Indisch inspiriert: Chai, Masala, Mango und Kardamom, ein
-                Stück von Sophias Wurzeln auf der Karte.
+                Stück von Sofias Wurzeln auf der Karte.
               </p>
               {menuNotes.map((note, index) => (
                 <p key={index}>{note}</p>

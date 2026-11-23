@@ -122,6 +122,11 @@ function Datenschutz() {
         sobald sie nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten
         entgegenstehen.
       </p>
+      <p>
+        Unser Anfrageformular für Veranstaltungen speichert und überträgt selbst keine Daten.
+        Es stellt Ihre Angaben lediglich zu einer E-Mail zusammen und öffnet damit Ihr eigenes
+        E-Mail-Programm. Erst wenn Sie diese E-Mail dort absenden, erhalten wir Ihre Anfrage.
+      </p>
 
       <h2>5. Links zu Instagram und Google Maps</h2>
       <p>

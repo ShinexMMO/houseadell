@@ -9,6 +9,7 @@ export const cafeInfo = {
   city: 'Rotenburg an der Fulda',
   telephone: '06623 9156506',
   telephoneHref: 'tel:+4966239156506',
+  email: 'info@houseadell.com',
   instagram: 'https://www.instagram.com/adell.house/?hl=de',
   facebook: 'https://www.facebook.com/house.adell/',
   hours: [
@@ -105,7 +106,7 @@ export const menuCategories = [
   },
   {
     id: 'sourdough',
-    label: 'Sauerteigbrote',
+    label: 'On Sourdough',
     description: 'On Sourdough. Teil unseres All Day Breakfast Clubs.',
     items: [
       {

@@ -1,7 +1,7 @@
 // A loose, brushed caricature that only hints at the Harmandir Sahib
 // (Golden Temple, Amritsar): a big gilded onion dome, two little kiosks,
 // a roofline, a few arches and the reflection in the sarovar.
-// Used respectfully as a quiet symbol of Sophia's Punjabi roots in the
+// Used respectfully as a quiet symbol of Sofia's Punjabi roots in the
 // "Ein Stück Welt" story, never as menu decoration.
 //
 // Each stroke is a filled, tapered shape (thin attack, full belly, long
