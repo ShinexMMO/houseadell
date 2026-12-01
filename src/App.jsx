@@ -5,25 +5,29 @@ import Events from "./Events.jsx";
 import Botanical from "./Botanical.jsx";
 import Marigold from "./Marigold.jsx";
 import GoldenTemple from "./GoldenTemple.jsx";
+import CafePhoto, { cafePhotoUrl } from "./CafePhoto.jsx";
 import { cafeInfo } from "./menuData.js";
 import "./newspaper.css";
 
 const asset = (name) => `/assets/${name}`;
 const gallery = [
   {
-    src: "interieur.webp",
-    alt: "Botanische Tapeten, Pflanzen und warme Holzmöbel im House Adell",
+    src: "gastraum",
+    alt: "Holztische, türkise Stühle und eine rosa Sitzbank vor der Blumenwand im House Adell",
     caption: "Unser Wohnzimmer am Marktplatz.",
+    detail: "Grüne Ecken, warme Hölzer und ein Platz für dich.",
   },
   {
-    src: "french-toast.webp",
-    alt: "French Toast mit Früchten im House Adell",
-    caption: "Für einen süßen Start.",
+    src: "blumenwand",
+    alt: "Geflochtene Korbleuchten über den Marmortischen an der rosa Sitzbank",
+    caption: "Unter den Korbleuchten.",
+    detail: "Blüten an der Wand, warmes Licht über den Tischen.",
   },
   {
-    src: "fensterplatz.webp",
-    alt: "Ein heller Fensterplatz im Café",
+    src: "kaffee-und-kuchen",
+    alt: "Eine blaue Kaffeetasse und ein Stück Kuchen auf dem Marmortisch am Fenster",
     caption: "Hier lässt sich’s bleiben.",
+    detail: "Kaffee und Kuchen am Fenster.",
   },
 ];
 
@@ -164,27 +168,30 @@ function Welcome() {
   const picks = [
     {
       title: "Frühstück",
-      image: "fruehstueck.webp",
+      image: "avocadobrot",
       icon: "cups",
       filter: "breakfast",
       note: "Für frühe Vögel. Und alle anderen.",
-      alt: "Sauerteigbrot mit Ei, Rucola und Käse",
+      alt: "Avocadobrot mit Limette und einer roten Garnitur in Blütenform",
+      position: "50% 70%",
     },
     {
       title: "Kaffee",
-      image: "cappuccino.webp",
+      image: "cappuccino",
       icon: "coffee-bag",
       filter: "coffee",
       note: "Regional geröstet. Mit Ruhe genießen.",
-      alt: "Cappuccino mit Latte Art auf einem Cafétisch",
+      alt: "Zwei Cappuccinos auf Holzuntertassen, der vordere mit einem Herz im Milchschaum",
+      position: "50% 72%",
     },
     {
       title: "Süßes",
-      image: "schokokuchen.webp",
+      image: "puderzucker",
       icon: "coffee-plant",
       filter: "sweet",
       note: "Hausgemacht ist immer eine gute Idee.",
-      alt: "Ein Stück hausgemachter Schokoladenkuchen",
+      alt: "Eine Mitarbeiterin bestäubt an der Kuchentheke einen Kuchen mit Puderzucker",
+      position: "50% 70%",
     },
   ];
   return (
@@ -225,12 +232,13 @@ function Welcome() {
               }
             >
               <div className="food-photo">
-                <img
-                  src={asset(item.image)}
+                <CafePhoto
+                  name={item.image}
                   alt={item.alt}
-                  width="800"
-                  height="1000"
-                  loading="lazy"
+                  width={1080}
+                  height={1440}
+                  sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 1400px) 31vw, 408px"
+                  style={{ objectPosition: item.position }}
                 />
                 <span className="photo-action">In die Karte schauen</span>
               </div>
@@ -286,12 +294,12 @@ function About() {
         <Marigold className="marigold-about marigold-about-2" count={4} seed={11} />
       </div>
       <div className="about-photo">
-        <img
-          src={asset("fensterplatz.webp")}
-          alt="Sonniger Sitzplatz mit Pflanzen im House Adell"
-          width="1000"
-          height="1250"
-          loading="lazy"
+        <CafePhoto
+          name="fensterplaetze"
+          alt="Runde Marmortische am Fenster unter großen Papierleuchten im House Adell"
+          width={1080}
+          height={1440}
+          sizes="(max-width: 600px) 100vw, 50vw"
         />
         <p className="serif">Schön, dass du da bist.</p>
       </div>
@@ -333,26 +341,20 @@ function Gallery() {
                   onClick={() => setSelected(i)}
                   aria-label={`Foto ansehen: ${photo.alt}`}
                 >
-                  <img
-                    src={asset(photo.src)}
+                  <CafePhoto
+                    name={photo.src}
                     alt={photo.alt}
-                    width="800"
-                    height="1000"
-                    loading="lazy"
+                    width={1440}
+                    height={1080}
+                    sizes={i === 0
+                      ? "(max-width: 650px) 88vw, (max-width: 1312px) 55vw, 680px"
+                      : "(max-width: 650px) 88vw, (max-width: 1312px) 32vw, 404px"}
                   />
                   <span className="newspaper-photo-action">
                     Foto vergrößern
                   </span>
                 </button>
-                <figcaption>
-                  {
-                    [
-                      "Grüne Ecken, warme Hölzer und ein Platz für dich.",
-                      "French Toast, frische Früchte, ein guter Morgen.",
-                      "Sonnenlicht und ein bisschen Zeit für sich.",
-                    ][i]
-                  }
-                </figcaption>
+                <figcaption>{photo.detail}</figcaption>
               </figure>
               <h3>{photo.caption}</h3>
               {i === 0 && (
@@ -405,7 +407,7 @@ function Gallery() {
               Schließen
             </button>
             <img
-              src={asset(gallery[selected].src)}
+              src={cafePhotoUrl(gallery[selected].src)}
               alt={gallery[selected].alt}
             />
             <div className="gallery-controls">

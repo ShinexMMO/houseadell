@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Botanical from "./Botanical.jsx";
+import CafePhoto from "./CafePhoto.jsx";
 import { cafeInfo } from "./menuData.js";
 import "./events.css";
 
@@ -124,12 +125,12 @@ export default function Events() {
     >
       <div className="events-layout wrap">
         <div className="events-photo">
-          <img
-            src="/assets/brunch-buffet.webp"
-            alt="Liebevoll angerichtetes Buffet im House Adell mit Käse, Obst und Gemüse"
-            width="1086"
-            height="1448"
-            loading="lazy"
+          <CafePhoto
+            name="lange-tafel"
+            alt="Die lange Holztafel mit türkisen Stühlen unter gläsernen Pendelleuchten im House Adell"
+            width={1080}
+            height={1440}
+            sizes="(max-width: 700px) 94vw, (max-width: 1400px) 44vw, 560px"
           />
         </div>
         <div className="events-copy">
